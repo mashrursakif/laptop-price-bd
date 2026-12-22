@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+	<head>
+		<title>Available Listings</title>
+		<meta charset="UTF-8" />
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+
+	<body>
+		<div id="header-container">
+			<a href="/" id="icon-link">
+				<div>
+					<h2>Laptop Price BD</h2>
+				</div>
+			</a>
+			<div id="link-container">
+				<a href="/listings.html">Listings</a>
+				<a href="/retailers.html">Retailers</a>
+				<a href="/about.html">About</a>
+			</div>
+		</div>
+
+		<div class="container">
+			<h1 class="mb-20 mt-12">Available Offers</h1>
+
+			<div id="search-container">
+				<input type="text" placeholder="Search" id="search-input" />
+				<button id="search-button">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="11" cy="11" r="8"></circle>
+						<path d="m21 21-4.3-4.3"></path>
+					</svg>
+				</button>
+			</div>
+
+			<div class="listing-container mt-20">
+				<a class="listing-link" href="/listings/legion_5">
+					<div class="listing">
+						<img src="images/legion_5.webp" />
+
+						<div class="info">
+							<h2 class="model">Lenovo Legion 5</h2>
+							<p class="cpu">CPU: <b>AMD Ryzen 7 260</b></p>
+							<p class="ram">RAM: <b>16GB</b></p>
+							<p class="storage">Storage: <b>1TB</b></p>
+							<p class="retailer">Retailer: <b>StarTech</b></p>
+							<p class="price"><b>210000tk</b></p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+
+		<script src="js/papaparse.min.js"></script>
+		<script src="js/data.js"></script>
+	</body>
+</html>

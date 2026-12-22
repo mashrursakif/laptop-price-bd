@@ -1,86 +1,60 @@
-const dummy_data = [
-	{
-		id: 1,
-		retailer_name: 'TechVault',
-		retailer_link: 'https://example.com/r/techvault-1',
-		price: 1099.0,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 2,
-		retailer_name: 'ByteMart',
-		retailer_link: 'https://example.com/r/bytemart-2',
-		price: 1049.99,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 3,
-		retailer_name: 'CompuDirect',
-		retailer_link: 'https://example.com/r/compudirect-3',
-		price: 1125.0,
-		updated_at: '2026-12-17',
-	},
-	{
-		id: 4,
-		retailer_name: 'GridHardware',
-		retailer_link: 'https://example.com/r/gridhardware-4',
-		price: 1499.0,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 5,
-		retailer_name: 'PixelForge',
-		retailer_link: 'https://example.com/r/pixelforge-5',
-		price: 1429.5,
-		updated_at: '2026-12-16',
-	},
-	{
-		id: 6,
-		retailer_name: 'CircuitHub',
-		retailer_link: 'https://example.com/r/circuithub-6',
-		price: 899.0,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 7,
-		retailer_name: 'OfficeCore',
-		retailer_link: 'https://example.com/r/officecore-7',
-		price: 949.0,
-		updated_at: '2026-12-15',
-	},
-	{
-		id: 8,
-		retailer_name: 'WorkStationPro',
-		retailer_link: 'https://example.com/r/workstationpro-8',
-		price: 2199.0,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 9,
-		retailer_name: 'SiliconOutlet',
-		retailer_link: 'https://example.com/r/siliconoutlet-9',
-		price: 2099.0,
-		updated_at: '2026-12-17',
-	},
-	{
-		id: 10,
-		retailer_name: 'ValueRig',
-		retailer_link: 'https://example.com/r/valuerig-10',
-		price: 529.0,
-		updated_at: '2026-12-18',
-	},
-	{
-		id: 11,
-		retailer_name: 'BudgetBox',
-		retailer_link: 'https://example.com/r/budgetbox-11',
-		price: 499.99,
-		updated_at: '2026-12-14',
-	},
-	{
-		id: 12,
-		retailer_name: 'FlexBook',
-		retailer_link: 'https://example.com/r/flexbook-12',
-		price: 1199.0,
-		updated_at: '2026-12-18',
-	},
-];
+(async () => {
+	try {
+		const res = await fetch(
+			'https://raw.githubusercontent.com/mashrursakif/laptop-price-tracker/main/data/current_stock.csv',
+		);
+		if (typeof Papa === 'undefined') {
+			throw new Error('PapaParse is not loaded');
+		}
+
+		const csvData = await res.text();
+		const parsed = Papa.parse(csvData, {
+			header: true,
+			skipEmptyLines: true,
+		});
+
+		const data = parsed.data;
+
+		console.log(data);
+
+		const shuffledData = [...data];
+		let currentIndex = shuffledData.length;
+
+		while (currentIndex != 0) {
+			let randomIndex = Math.floor(Math.random() * currentIndex);
+			currentIndex--;
+
+			[shuffledData[currentIndex], shuffledData[randomIndex]] = [
+				shuffledData[randomIndex],
+				shuffledData[currentIndex],
+			];
+		}
+
+		const displayData = shuffledData.slice(0, 40);
+
+		const container = document.querySelector('.listing-container');
+
+		for (const item of displayData) {
+			const content = `
+				<a class="listing-link" href="/listings/${item.id}">
+                    <div class="listing">
+						<img src="${item.image_link}" />
+
+						<div class="info">
+							<h2 class="model">${item.model}</h2>
+							<p class="cpu">CPU: <b>${item.cpu}</b></p>
+							<p class="ram">RAM: <b>${item.ram}</b></p>
+							<p class="storage">Storage: <b>${item.storage}</b></p>
+							<p class="retailer">Retailer: <b>${item.retailer_name.charAt(0).toUpperCase() + item.retailer_name.slice(1)}</b></p>
+							<p class="price"><b>${item.price}</b></p>
+						</div>
+					</div
+                </a>
+            `;
+
+			container.insertAdjacentHTML('beforeend', content);
+		}
+	} catch (err) {
+		console.log(err);
+	}
+})();
