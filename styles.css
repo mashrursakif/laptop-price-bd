@@ -149,30 +149,30 @@ body {
 		width: 10rem;
 		height: 100%;
 	} */
+}
+.info {
+	text-transform: capitalize;
+	padding: 12px;
+	color: var(--text-primary);
 
-	.info {
-		text-transform: capitalize;
-		padding: 12px;
+	p {
+		margin-bottom: 8px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 
-		p {
-			margin-bottom: 8px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
+	.model {
+		font-size: 1.25rem;
+		margin-bottom: 8px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 
-		.model {
-			font-size: 1.25rem;
-			margin-bottom: 8px;
-			white-space: nowrap;
-			overflow: hidden;
-			text-overflow: ellipsis;
-		}
-
-		.price {
-			margin-top: 24px;
-			font-size: 1.1rem;
-		}
+	.price {
+		margin-top: 24px;
+		font-size: 1.1rem;
 	}
 }
 
@@ -202,6 +202,67 @@ body {
 	font-size: 0.95rem;
 	border: 2px solid var(--bg-secondary);
 	width: min(80%, 48rem);
+}
+
+#model-name {
+	text-transform: uppercase;
+}
+
+#laptop-container {
+	.main {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 20px;
+
+		img {
+			width: min(80%, 16rem);
+		}
+		margin-bottom: 20px;
+	}
+
+	.spec-table {
+		margin-top: 8px;
+		color: var(--text-primary);
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+
+		th,
+		td {
+			border: 1px solid var(--bg-secondary);
+			padding: 0.6rem 0.75rem;
+			text-align: start;
+		}
+	}
+}
+
+.retailer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+
+	.retailer-offer {
+		padding: 12px;
+		width: 12rem;
+		height: 6rem;
+		border: 1px solid var(--bg-secondary);
+		color: var(--text-primary);
+		font-size: 1.2rem;
+		img {
+			width: 80%;
+			object-fit: contain;
+			height: 60%;
+		}
+
+		transition: 200ms;
+
+		&:hover {
+			background: var(--bg-secondary);
+			color: var(--text-secondary);
+		}
+	}
+	margin-top: 12px;
+	margin-bottom: 12px;
 }
 
 a {
@@ -237,7 +298,10 @@ input {
 	outline: none;
 }
 
-h1 {
+h1,
+h2,
+h3,
+h4 {
 	color: var(--text-primary);
 	margin: 0;
 	/* font-size: 1.5rem; */

@@ -17,7 +17,6 @@
 	loadListings(shuffledData, 0, 40);
 
 	initSearch(data);
-	// search(data);
 })();
 
 async function getData() {
@@ -47,7 +46,7 @@ function loadListings(displayData = data, start = 0, end = 40) {
 
 	for (const item of displayData) {
 		const content = `
-				<a class="listing-link" href="/listings/${item.id}">
+				<a class="listing-link" href="/laptop.html?id=${item.id}">
                     <div class="listing">
 						<img src="${item.image_link}" />
 
