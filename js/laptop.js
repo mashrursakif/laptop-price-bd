@@ -26,7 +26,7 @@
 	}
 
 	mainContent = `
-        <img src="https://www.startech.com.bd/image/cache/catalog/laptop/lenovo/legion-5-15agp11/legion-5-15agp11-01-500x500.webp">
+        <img src="${laptop.image_link}">
 
         <div class="info">
             <h1 class="mb-20" id="model-name">${laptop.model}</h1>
@@ -90,7 +90,6 @@
 			history.push(entry);
 		}
 	}
-	console.log(history);
 
 	const retailers = [];
 	const offerIndices = [];
